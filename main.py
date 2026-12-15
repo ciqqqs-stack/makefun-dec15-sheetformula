@@ -14,11 +14,13 @@ Checklist:
 • #NAME?: needs Microsoft 365 (TEXTSPLIT/REDUCE/VSTACK); older Excel/Sheets lack them.
 • Semicolon lists: change "," in TEXTSPLIT to ";".
 • Blank tag rows auto-skip; blank names don't — fill column A first.
-• Spaces are trimmed; duplicate tags stay, dedupe after if needed.
+• Spaces trimmed; duplicates kept; avoid trailing commas (blank tag).
 """
 
 
 def main() -> None:
+    # Gate is 1-1000 characters; fail loudly rather than emit an invalid entry.
+    assert 1 <= len(ENTRY) <= 1000, f"entry is {len(ENTRY)} chars, gate is 1-1000"
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(output_dir, exist_ok=True)
     with open(os.path.join(output_dir, "entry.txt"), "w", encoding="utf-8") as f:
